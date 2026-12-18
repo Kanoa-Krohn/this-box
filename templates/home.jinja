@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Home</title>
+    </head>
+    <body>
+        <h1><span id="time"></span></h1>
+        <p><span id="date"></span></p>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function() { update_time(); update_date(); });
+            setInterval(function() { update_time(); update_date(); }, 1000);
+
+            function update_time() {
+                const now = new Date();
+                const formattedTime = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: 'numeric', hour12: true }).format(now);
+                document.getElementById('time').textContent = formattedTime;
+            }
+
+            function update_date() {
+                const date = new Date();
+                const formattedDate = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).format(date);
+
+                if (document.getElementById('date').textContent !== formattedDate) {
+                    document.getElementById('date').textContent = formattedDate;
+                }
+            }
+
+        </script>
+    </body>
+</html>
